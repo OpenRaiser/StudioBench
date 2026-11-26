@@ -312,10 +312,13 @@ sending a pull request. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 If you find StudioBench useful, please cite:
 
 ```bibtex
-@misc{studiobench2026,
-  title  = {StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation},
-  author = {StudioBench Team},
-  year   = {2026},
-  url    = {https://github.com/OpenRaiser/StudioBench}
+@misc{xu2026studiobenchbenchmarkingagenticmultimodal,
+      title={StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation}, 
+      author={Xinglong Xu and Yuxia Zhu and Siyuan Li and Lixu Tian and Xiaofei Zhao and Yuxin Liu and Caijun Jia and Jintao Chen and Bihui Yu and Alden Cai and Asher Qin and Jingxuan Wei and Cheng Tan},
+      year={2026},
+      eprint={2611.28902},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2611.28902}, 
 }
 ```
