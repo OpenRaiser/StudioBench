@@ -12,6 +12,7 @@
   <a href="https://openraiser.github.io/StudioBench/"><img src="https://img.shields.io/badge/Demo-Process%20Canvas-1f8acb?style=flat-square" alt="Demo"></a>
   <a href="https://openraiser.github.io/StudioBench/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-7%20MLLMs-f0a020?style=flat-square" alt="Leaderboard"></a>
   <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-StudioBench-ffd21e?style=flat-square" alt="Hugging Face Dataset"></a>
+  <a href="https://arxiv.org/abs/2611.28902"><img src="https://img.shields.io/badge/arXiv-2611.28902-b31b1b?style=flat-square" alt="arXiv"></a>
   <img src="https://img.shields.io/badge/Tasks-160-5b9e47?style=flat-square" alt="Tasks">
   <img src="https://img.shields.io/badge/Tools-33%20atomic-8c6bb1?style=flat-square" alt="Tools">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License"></a>
@@ -22,7 +23,7 @@
   <a href="https://openraiser.github.io/StudioBench/">🎞️ Demo</a> •
   <a href="https://openraiser.github.io/StudioBench/leaderboard/">🏆 Leaderboard</a> •
   <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench">🤗 Dataset</a> •
-  📄 Paper (coming soon) •
+  <a href="https://arxiv.org/abs/2611.28902">📄 Paper</a> •
   <a href="docs/protocol.md">📖 Docs</a> •
   <a href="#quick-start">🚀 Quick Start</a> •
   <a href="#citation">✒️ Citation</a>
@@ -73,6 +74,7 @@ longer excerpts are in `docs/assets/cases/`.
 ## 🔥 News
 
 - **[2026.11.27]** 🤗 The benchmark dataset (**160 tasks** and **1,686 requirement checklist items**) is now available on Hugging Face: **[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**.
+- **[2026.11.26]** 📄 Our paper is now on arXiv: **[arXiv:2611.28902](https://arxiv.org/abs/2611.28902)**.
 - **[2026.11.10]** 🏆 The leaderboard of **7 MLLMs × 160 tasks** (1,120 runs) is online.
 - **[2026.11.09]** 🎞️ The [process canvas demo](https://openraiser.github.io/StudioBench/) is live: browse every tool call, generated asset and the final cut of curated runs.
 - **[2026.11.09]** 🚀 Initial release of the harness, the 33-tool MCP layer with mock backends, the evaluator and the leaderboard generator.

@@ -12,6 +12,7 @@
   <a href="https://openraiser.github.io/StudioBench/"><img src="https://img.shields.io/badge/Demo-Process%20Canvas-1f8acb?style=flat-square" alt="Demo"></a>
   <a href="https://openraiser.github.io/StudioBench/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-7%20MLLMs-f0a020?style=flat-square" alt="Leaderboard"></a>
   <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-StudioBench-ffd21e?style=flat-square" alt="Hugging Face 数据集"></a>
+  <a href="https://arxiv.org/abs/2611.28902"><img src="https://img.shields.io/badge/arXiv-2611.28902-b31b1b?style=flat-square" alt="arXiv"></a>
   <img src="https://img.shields.io/badge/Tasks-160-5b9e47?style=flat-square" alt="Tasks">
   <img src="https://img.shields.io/badge/Tools-33%20atomic-8c6bb1?style=flat-square" alt="Tools">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License"></a>
@@ -22,7 +23,7 @@
   <a href="https://openraiser.github.io/StudioBench/">🎞️ 在线 Demo</a> •
   <a href="https://openraiser.github.io/StudioBench/leaderboard/">🏆 排行榜</a> •
   <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench">🤗 数据集</a> •
-  📄 论文（即将发布） •
+  <a href="https://arxiv.org/abs/2611.28902">📄 论文</a> •
   <a href="docs/protocol.md">📖 文档</a> •
   <a href="#quick-start">🚀 快速开始</a> •
   <a href="#citation">✒️ 引用</a>
@@ -66,6 +67,7 @@
 ## 🔥 News
 
 - **[2026.11.27]** 🤗 基准数据集（**160 道任务**与 **1,686 条需求 checklist**）已上传至 Hugging Face：**[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**。
+- **[2026.11.26]** 📄 论文已发布至 arXiv：**[arXiv:2611.28902](https://arxiv.org/abs/2611.28902)**。
 - **[2026.11.10]** 🏆 **7 个 MLLM × 160 个任务**（1,120 次运行）的排行榜上线。
 - **[2026.11.09]** 🎞️ [流程画布 Demo](https://openraiser.github.io/StudioBench/) 上线：可以浏览每次工具调用、生成素材和最终成片。
 - **[2026.11.09]** 🚀 首次发布：harness、33 工具 MCP 层（含 mock 后端）、evaluator 和排行榜生成器。
@@ -284,10 +286,13 @@ Hard gates（可解码、时长、画幅、有音轨、非静音）先用 ffprob
 如果 StudioBench 对你有帮助，请引用：
 
 ```bibtex
-@misc{studiobench2026,
-  title  = {StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation},
-  author = {StudioBench Team},
-  year   = {2026},
-  url    = {https://github.com/OpenRaiser/StudioBench}
+@misc{xu2026studiobenchbenchmarkingagenticmultimodal,
+      title={StudioBench: Benchmarking Agentic Multimodal Large Language Models for Productive Audiovisual Creation}, 
+      author={Xinglong Xu and Yuxia Zhu and Siyuan Li and Lixu Tian and Xiaofei Zhao and Yuxin Liu and Caijun Jia and Jintao Chen and Bihui Yu and Alden Cai and Asher Qin and Jingxuan Wei and Cheng Tan},
+      year={2026},
+      eprint={2611.28902},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2611.28902}, 
 }
 ```
