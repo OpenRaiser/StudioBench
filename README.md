@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://openraiser.github.io/StudioBench/"><img src="https://img.shields.io/badge/Demo-Process%20Canvas-1f8acb?style=flat-square" alt="Demo"></a>
   <a href="https://openraiser.github.io/StudioBench/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-7%20MLLMs-f0a020?style=flat-square" alt="Leaderboard"></a>
+  <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-StudioBench-ffd21e?style=flat-square" alt="Hugging Face Dataset"></a>
   <img src="https://img.shields.io/badge/Tasks-160-5b9e47?style=flat-square" alt="Tasks">
   <img src="https://img.shields.io/badge/Tools-33%20atomic-8c6bb1?style=flat-square" alt="Tools">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License"></a>
@@ -20,6 +21,7 @@
 <p align="center">
   <a href="https://openraiser.github.io/StudioBench/">🎞️ Demo</a> •
   <a href="https://openraiser.github.io/StudioBench/leaderboard/">🏆 Leaderboard</a> •
+  <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench">🤗 Dataset</a> •
   📄 Paper (coming soon) •
   <a href="docs/protocol.md">📖 Docs</a> •
   <a href="#quick-start">🚀 Quick Start</a> •
@@ -70,6 +72,7 @@ longer excerpts are in `docs/assets/cases/`.
 
 ## 🔥 News
 
+- **[2026.11.27]** 🤗 The benchmark dataset (**160 tasks** and **1,686 requirement checklist items**) is now available on Hugging Face: **[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**.
 - **[2026.11.10]** 🏆 The leaderboard of **7 MLLMs × 160 tasks** (1,120 runs) is online.
 - **[2026.11.09]** 🎞️ The [process canvas demo](https://openraiser.github.io/StudioBench/) is live: browse every tool call, generated asset and the final cut of curated runs.
 - **[2026.11.09]** 🚀 Initial release of the harness, the 33-tool MCP layer with mock backends, the evaluator and the leaderboard generator.
@@ -93,7 +96,8 @@ longer excerpts are in `docs/assets/cases/`.
 Target durations range from 60 to 180 seconds. Sound requirements are multi-label: 157 tasks need
 music, 128 sound effects, 89 speech and 55 dialogue. Each brief is split into atomic checklist
 items (4–18 per task, 545 marked critical) that are **never shown to the model** and used only for
-scoring.
+scoring. All 160 task briefs and 1,686 checklist items are hosted on Hugging Face at
+**[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**.
 
 ### Environment and scoring
 
@@ -213,6 +217,21 @@ pip install -e ".[frames,ffmpeg]"
 Running a task end to end (`sb run`) drives the evaluated model through the Claude Code CLI with
 a strict MCP configuration; see [`docs/protocol.md`](docs/protocol.md). Set `STUDIO_BACKEND=mock`
 to run the whole loop without model weights; such runs are marked `valid_for_bench=false`.
+
+### 🤗 Download the Benchmark Dataset
+
+The 160 official evaluation tasks and 1,686 atomic requirement checklist items are hosted on Hugging Face at **[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**:
+
+```bash
+# Download per-task JSONs compatible with the StudioBench harness
+hf download OpenRaiser/StudioBench --repo-type dataset --include "tasks_sample160/*" --local-dir ./studiobench_data
+```
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("OpenRaiser/StudioBench", split="test")
+```
 
 ## 📦 What Is in This Repository
 

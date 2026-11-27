@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://openraiser.github.io/StudioBench/"><img src="https://img.shields.io/badge/Demo-Process%20Canvas-1f8acb?style=flat-square" alt="Demo"></a>
   <a href="https://openraiser.github.io/StudioBench/leaderboard/"><img src="https://img.shields.io/badge/Leaderboard-7%20MLLMs-f0a020?style=flat-square" alt="Leaderboard"></a>
+  <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-StudioBench-ffd21e?style=flat-square" alt="Hugging Face 数据集"></a>
   <img src="https://img.shields.io/badge/Tasks-160-5b9e47?style=flat-square" alt="Tasks">
   <img src="https://img.shields.io/badge/Tools-33%20atomic-8c6bb1?style=flat-square" alt="Tools">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License"></a>
@@ -20,6 +21,7 @@
 <p align="center">
   <a href="https://openraiser.github.io/StudioBench/">🎞️ 在线 Demo</a> •
   <a href="https://openraiser.github.io/StudioBench/leaderboard/">🏆 排行榜</a> •
+  <a href="https://huggingface.co/datasets/OpenRaiser/StudioBench">🤗 数据集</a> •
   📄 论文（即将发布） •
   <a href="docs/protocol.md">📖 文档</a> •
   <a href="#quick-start">🚀 快速开始</a> •
@@ -63,6 +65,7 @@
 
 ## 🔥 News
 
+- **[2026.11.27]** 🤗 基准数据集（**160 道任务**与 **1,686 条需求 checklist**）已上传至 Hugging Face：**[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**。
 - **[2026.11.10]** 🏆 **7 个 MLLM × 160 个任务**（1,120 次运行）的排行榜上线。
 - **[2026.11.09]** 🎞️ [流程画布 Demo](https://openraiser.github.io/StudioBench/) 上线：可以浏览每次工具调用、生成素材和最终成片。
 - **[2026.11.09]** 🚀 首次发布：harness、33 工具 MCP 层（含 mock 后端）、evaluator 和排行榜生成器。
@@ -83,7 +86,7 @@
   <img src="docs/assets/dataset.png" width="100%" alt="品类、题型、时长、声音需求和 checklist">
 </p>
 
-目标时长 60–180 秒。声音需求是多标签的：157 个任务需要音乐，128 个需要音效，89 个需要语音，55 个需要对话。每个 brief 会被拆成原子 checklist 条目（每题 4–18 条，共 545 条关键项），这些条目**不会展示给模型**，只用于评分。
+目标时长 60–180 秒。声音需求是多标签的：157 个任务需要音乐，128 个需要音效，89 个需要语音，55 个需要对话。每个 brief 会被拆成原子 checklist 条目（每题 4–18 条，共 545 条关键项），这些条目**不会展示给模型**，只用于评分。全部 160 道任务 brief 与 1,686 条 checklist 已托管在 Hugging Face：**[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**。
 
 ### 环境与评分
 
@@ -182,6 +185,21 @@ pip install -e ".[frames,ffmpeg]"
 ```
 
 端到端运行一个任务（`sb run`）会通过 Claude Code CLI 和严格的 MCP 配置驱动被评估模型；见 [`docs/protocol.md`](docs/protocol.md)。设置 `STUDIO_BACKEND=mock` 可以在没有模型权重的情况下跑完整循环；这类运行会标记为 `valid_for_bench=false`。
+
+### 🤗 下载基准数据集
+
+160 道正式评测任务及 1,686 条原子需求 checklist 托管在 Hugging Face：**[OpenRaiser/StudioBench](https://huggingface.co/datasets/OpenRaiser/StudioBench)**：
+
+```bash
+# 下载兼容 StudioBench harness 的单题 JSON 文件
+hf download OpenRaiser/StudioBench --repo-type dataset --include "tasks_sample160/*" --local-dir ./studiobench_data
+```
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("OpenRaiser/StudioBench", split="test")
+```
 
 ## 📦 仓库结构
 
